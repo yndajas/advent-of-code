@@ -1,0 +1,33 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative 'lib'
+
+def solve(input)
+  input
+    .tally
+    .sort_by { -it[1] }
+    .first(3)
+    .reduce(1) { |product, tally| tally.first.to_i * product }
+end
+
+test_multiple(
+  [
+    [
+      'example',
+      {
+        expected: 186_276,
+        actual: solve(get_input('01_example.txt')),
+      },
+    ],
+    [
+      'real',
+      {
+        expected: 281_965_740,
+        actual: solve(get_input('01.txt')),
+      },
+    ],
+  ],
+)
+
+benchmark { solve(get_input('01.txt')) }
