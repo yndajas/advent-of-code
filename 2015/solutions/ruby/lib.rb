@@ -7,7 +7,8 @@ Dotenv.load
 
 def get_input(file, raw: false)
   assets_repo = ENV.fetch('ASSETS_REPO') { abort('ASSETS_REPO not set') }
-  path = "#{assets_repo}/2015/input/#{file}"
+  year = File.basename(File.expand_path('../..', __dir__))
+  path = "#{assets_repo}/#{year}/input/#{file}"
 
   if raw
     File.read(path)
