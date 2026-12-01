@@ -22,23 +22,34 @@ Parts solved in more than one language don't earn additional stars.
 | 2015  | 12 / 50   | 12   | 4          | Lua (4)                           |
 | total | 104 / 548 | 54   | 54         | C# (8), Go (4), Lua (4), Rust (4) |
 
-## Getting the prompt and input
+## Setup
 
-These are available at
-<https://adventofcode.com/THE_YEAR/day/THE_DAY_WITHOUT_ZERO_PADDING>. To get
-them locally, paste your Advent of Code cookie into the `.env` file and run the
-script `script/start.zsh` (or `script/download.zsh`) with the year and day.
+The solutions rely on a separate assets repo for their input. It has a folder
+per year, each with `input` and `prompts` folders containing a file per day,
+named with the zero-padded day: `DD.txt` for the input, `DD.html` for the
+prompt, and optionally `DD_example.txt` for the puzzle's example input. Keep
+this repo private: Advent of Code
+[asks that puzzle text and inputs aren't redistributed](https://adventofcode.com/2026/about#faq_copying).
 
-## Linking to assets (inputs and prompts)
+Copy `.env.example` to `.env`, then set `ASSETS_REPO` to the path of the assets
+repo and `AOC_SESSION_COOKIE` to the value of your Advent of Code `session`
+cookie.
 
-The solution files in this repo rely on an associated assets repo (mine is
-stored privately on GitHub). The assets repo should have top-level folders for
-each year and `input` and `prompts` folders within each year folder. Within the
-prompts and input folders, there should be a file per day, named with the day
-zero-padded and suffixed with `.html` for prompts and `.txt` for inputs.
+## Starting a puzzle
 
-The path to the assets repo should be set in the `.env` file. With this set up,
-running `script/download.zsh` or `script/start.zsh` should sort the rest out.
+Prompts and inputs are available at
+<https://adventofcode.com/THE_YEAR/day/THE_DAY_WITHOUT_ZERO_PADDING>. These
+scripts fetch and display them locally:
+
+- `script/download YEAR DAY` downloads the prompt and input into the assets
+  repo (relies on `curl`, `htmlq`, and `perl`)
+- `script/browse YEAR DAY` renders a downloaded prompt in the terminal (relies
+  on `pandoc` and `glow`)
+- `script/start YEAR DAY PART` runs `download`, then splits the current tmux
+  window into four panes for writing a Ruby solution to that part: `browse` for
+  the prompt; Vim with the solution, real input, and example input files; the
+  solution, rerunning on save; and an IRB console (relies on `tmux`, `vim`, and
+  `entr`, plus the other two scripts' dependencies)
 
 ## LLM usage
 
