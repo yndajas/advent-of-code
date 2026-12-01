@@ -2,39 +2,25 @@
 
 My solutions to [Advent of Code](https://adventofcode.com) puzzles
 
-## Stats
+## Stars by year and language
 
-### Stars by year
+Parts solved in more than one language don't earn additional stars.
 
-Before 2025, each year had 25 days; now each year has 12. Each day per year has
-two parts, each awarding one star for the correct answer. You can't access part
-two without completing part one. Before 2025 the maximum stars per year was 50;
-now it's 24.
-
-| Year           | Stars |
-| -------------- | ----- |
-| 2026           | 2     |
-| 2025           | 16    |
-| 2024           | 40    |
-| 2023           | 10    |
-| 2022           | 10    |
-| 2017           | 4     |
-| 2016           | 10    |
-| 2015           | 12    |
-
-### Parts solved by language by year
-
-Solving parts in multiple languages doesn't award extra stars, but it's a fun
-way to learn/practice different languages.
-
-| Language   | 2026 | 2025 | 2024 | 2023 | 2022 | 2017 | 2016 | 2015 | Total  |
-| ---------- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ------ |
-| Ruby       | 2    | 16   | 0    | 0    | 10   | 4    | 10   | 12   | **54** |
-| TypeScript | 0    | 0    | 40   | 10   | 0    | 0    | 0    | 4    | **54** |
-| C#         | 0    | 0    | 8    | 0    | 0    | 0    | 0    | 0    | **8**  |
-| Go         | 0    | 0    | 4    | 0    | 0    | 0    | 0    | 0    | **4**  |
-| Rust       | 0    | 0    | 4    | 0    | 0    | 0    | 0    | 0    | **4**  |
-| Lua        | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 4    | **4**  |
+| year  | stars     | Ruby | TypeScript | other                             |
+| ----- | --------- | ---- | ---------- | --------------------------------- |
+| 2026  | 2 / 24    | 2    |            |                                   |
+| 2025  | 16 / 24   | 16   |            |                                   |
+| 2024  | 40 / 50   |      | 40         | C# (8), Go (4), Rust (4)          |
+| 2023  | 10 / 50   |      | 10         |                                   |
+| 2022  | 10 / 50   | 10   |            |                                   |
+| 2021  | 0 / 50    |      |            |                                   |
+| 2020  | 0 / 50    |      |            |                                   |
+| 2019  | 0 / 50    |      |            |                                   |
+| 2018  | 0 / 50    |      |            |                                   |
+| 2017  | 4 / 50    | 4    |            |                                   |
+| 2016  | 10 / 50   | 10   |            |                                   |
+| 2015  | 12 / 50   | 12   | 4          | Lua (4)                           |
+| total | 104 / 548 | 54   | 54         | C# (8), Go (4), Lua (4), Rust (4) |
 
 ## Getting the prompt and input
 
