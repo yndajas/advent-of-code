@@ -1,0 +1,50 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative 'lib'
+
+CHAR_MAP = {
+  'r' => 0,
+  'o' => 1,
+  'y' => 2,
+  'g' => 3,
+  'b' => 4,
+  'v' => 5,
+}.freeze
+
+def solve(input)
+  location = 0
+
+  instructions = input.chars
+  instructions.sort_by! { |char| [char == 'r' ? -1 : 0, -CHAR_MAP[char]] }
+
+  instructions.reduce(0) do |distance, char|
+    previous = location
+    location = CHAR_MAP[char]
+    delta = location - previous
+
+    if delta.positive?
+      distance + delta
+    else
+      distance + delta + 6
+    end
+  end
+end
+
+test_multiple(
+  [
+    ['example 1', { expected: 32, actual: solve('rybryb') }],
+    ['example 2', { expected: 33, actual: solve('vrvbvg') }],
+    ['example 3', { expected: 55, actual: solve('groovyyoyo') }],
+    ['example 4', { expected: 103, actual: solve('roygbvroygbvroygbv') }],
+    [
+      'real',
+      {
+        expected: 6415,
+        actual: solve(get_input('02.txt', raw: true)),
+      },
+    ],
+  ],
+)
+
+benchmark { solve(get_input('02.txt', raw: true)) }

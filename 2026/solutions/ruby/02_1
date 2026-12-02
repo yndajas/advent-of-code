@@ -1,0 +1,47 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative 'lib'
+
+CHAR_MAP = {
+  'r' => 0,
+  'o' => 1,
+  'y' => 2,
+  'g' => 3,
+  'b' => 4,
+  'v' => 5,
+}.freeze
+
+def solve(input)
+  location = 0
+
+  input.each_char.reduce(0) do |distance, char|
+    previous = location
+    location = CHAR_MAP[char]
+    delta = location - previous
+
+    if delta.positive?
+      distance + delta
+    else
+      distance + delta + 6
+    end
+  end
+end
+
+test_multiple(
+  [
+    ['example 1', { expected: 16, actual: solve('obbvb') }],
+    ['example 2', { expected: 11, actual: solve('roygbv') }],
+    ['example 3', { expected: 30, actual: solve('vbgyor') }],
+    ['example 4', { expected: 35, actual: solve('vvvvvv') }],
+    [
+      'real',
+      {
+        expected: 3856,
+        actual: solve(get_input('02.txt', raw: true)),
+      },
+    ],
+  ],
+)
+
+benchmark { solve(get_input('02.txt', raw: true)) }
