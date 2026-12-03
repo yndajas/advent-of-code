@@ -1,0 +1,68 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative 'lib'
+
+MOVES = [
+  [1, 0],
+  [0, -1],
+  [-1, 0],
+  [0, 1],
+].freeze
+
+def value_for(spiral, tip)
+  [
+    [-1, -1],
+    [-1, 0],
+    [-1, 1],
+    [0, -1],
+    [0, 1],
+    [1, -1],
+    [1, 0],
+    [1, 1],
+  ].reduce(0) do |value, neighbour_offset|
+    neighbour_location = [
+      tip[0] + neighbour_offset[0],
+      tip[1] + neighbour_offset[1],
+    ]
+
+    value + spiral.fetch(neighbour_location, 0)
+  end
+end
+
+def solve(input)
+  threshold = input.to_i
+  tip = [0, 0]
+  spiral = { tip.clone => 1 }
+  move_index = -1
+
+  while spiral[tip] < threshold
+    next_move_index = (move_index + 1) % 4
+    next_move = MOVES[next_move_index]
+
+    candidate = [tip[0] + next_move[0], tip[1] + next_move[1]]
+
+    if spiral[candidate].nil?
+      tip = candidate
+      move_index = next_move_index
+    else
+      move = MOVES[move_index]
+      tip = [tip[0] + move[0], tip[1] + move[1]]
+    end
+
+    spiral[tip] = value_for(spiral, tip)
+  end
+
+  spiral[tip]
+end
+
+test_multiple(
+  [
+    ['real', {
+      expected: 279_138,
+      actual: solve(get_input('03.txt', raw: true)),
+    }],
+  ],
+)
+
+benchmark { solve(get_input('03.txt', raw: true)) }

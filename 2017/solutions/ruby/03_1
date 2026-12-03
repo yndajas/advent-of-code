@@ -1,0 +1,35 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative 'lib'
+
+def solve(input)
+  return 0 if input == '1'
+
+  cell = input.to_i
+  sqrt = Math.sqrt(cell)
+  side_length = _sqrt_odd_ceil = sqrt.to_i.even? ? sqrt.ceil : sqrt.ceil + 1
+  bottom_right_corner = _next_odd_square = side_length.pow(2)
+
+  next_corner = bottom_right_corner
+  next_corner -= side_length - 1 while next_corner - cell >= side_length
+
+  nearest_corner_delta = (next_corner - cell) % (((side_length - 1) / 2) + 1)
+
+  side_length - nearest_corner_delta - 1
+end
+
+test_multiple(
+  [
+    ['example 1', { expected: 0, actual: solve('1') }],
+    ['example 2', { expected: 3, actual: solve('12') }],
+    ['example 3', { expected: 2, actual: solve('23') }],
+    ['example 4', { expected: 31, actual: solve('1024') }],
+    ['real', {
+      expected: 475,
+      actual: solve(get_input('03.txt', raw: true)),
+    }],
+  ],
+)
+
+benchmark { solve(get_input('03.txt', raw: true)) }
