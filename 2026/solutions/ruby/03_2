@@ -1,0 +1,246 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative 'lib'
+
+def solve(input)
+  map = input.map(&:chars)
+  map_width = map.length
+  max_distance = map_width - 1
+  count = 0
+
+  # rubocop:disable Metrics/BlockLength
+  input[..-2].each_with_index do |row, tl_row_index|
+    row[..-2].chars.each_with_index do |tl_char, tl_column_index|
+      next if tl_char == '.'
+
+      (1..max_distance).each do |distance|
+        (1..max_distance).to_a.reverse.each do |tl_tr_column_delta|
+          tl_tr_row_delta = distance - tl_tr_column_delta
+          next if tl_tr_row_delta.negative?
+
+          tl_tr_travel = bl_br_travel = [tl_tr_row_delta, tl_tr_column_delta]
+          tl_bl_travel = [tl_tr_column_delta, -tl_tr_row_delta]
+
+          tl_location = [tl_row_index, tl_column_index]
+          tr_location = [
+            tl_location[0] + tl_tr_travel[0],
+            tl_location[1] + tl_tr_travel[1],
+          ]
+          bl_location = [
+            tl_location[0] + tl_bl_travel[0],
+            tl_location[1] + tl_bl_travel[1],
+          ]
+          br_location = [
+            bl_location[0] + bl_br_travel[0],
+            bl_location[1] + bl_br_travel[1],
+          ]
+
+          next if [tr_location, bl_location, br_location]
+            .flatten
+            .any?(&:negative?)
+
+          [
+            map.dig(*tr_location),
+            map.dig(*bl_location),
+            map.dig(*br_location),
+          ].all? { it == '#' } && count += 1
+        end
+      end
+    end
+  end
+  # rubocop:enable Metrics/BlockLength
+
+  count
+end
+
+test_multiple(
+  [
+    [
+      'example 1',
+      {
+        expected: 1,
+        actual: solve(
+          [
+            '#...#',
+            '.....',
+            '.....',
+            '.....',
+            '#...#',
+          ],
+        ),
+      },
+    ],
+    [
+      'example 2',
+      {
+        expected: 1,
+        actual: solve(
+          [
+            '.#...',
+            '....#',
+            '.....',
+            '#....',
+            '...#.',
+          ],
+        ),
+      },
+    ],
+    [
+      'example 3',
+      {
+        expected: 1,
+        actual: solve(
+          [
+            '..#..',
+            '.....',
+            '#...#',
+            '.....',
+            '..#..',
+          ],
+        ),
+      },
+    ],
+    [
+      'example 4',
+      {
+        expected: 1,
+        actual: solve(
+          [
+            '....#..',
+            '.......',
+            '#......',
+            '.......',
+            '......#',
+            '.......',
+            '..#....',
+          ],
+        ),
+      },
+    ],
+    [
+      'example 5',
+      {
+        expected: 6,
+        actual: solve(
+          [
+            '#..#..#',
+            '.......',
+            '.......',
+            '#..#..#',
+            '.......',
+            '.......',
+            '#..#..#',
+          ],
+        ),
+      },
+    ],
+    [
+      'example 6',
+      {
+        expected: 6,
+        actual: solve(
+          [
+            '..#....',
+            '....#..',
+            '.#....#',
+            '...#...',
+            '#....#.',
+            '..#....',
+            '....#..',
+          ],
+        ),
+      },
+    ],
+    [
+      'example 7',
+      {
+        expected: 5,
+        actual: solve(
+          [
+            '#.###',
+            '.##.#',
+            '##.##',
+            '.#.#.',
+            '.##.#',
+          ],
+        ),
+      },
+    ],
+    [
+      'example 8',
+      {
+        expected: 196,
+        actual: solve(
+          [
+            '#######',
+            '#######',
+            '#######',
+            '#######',
+            '#######',
+            '#######',
+            '#######',
+          ],
+        ),
+      },
+    ],
+    [
+      'real',
+      {
+        expected: 1110,
+        actual: solve(get_input('03.txt')),
+      },
+    ],
+  ],
+)
+
+benchmark { solve(get_input('03.txt')) }
+
+# tr at each distance
+#   - tl = 0
+#   - distance = 1 => tl-tr 0,1
+#   - distance = 2 => tl-tr 0,2, 1,1
+#   - distance = 3 => tl-tr 0,3, 1,2, 2,1
+#   - distance = 4 => tl-tr 0,4, 1,3, 2,2, 3,1
+#
+# #...#
+# .....
+# .....
+# .....
+# #...#
+#
+# tl-tr 0,4
+# tl-bl 4,0
+# bl-br 0,4
+#
+# .#...
+# ....#
+# .....
+# #....
+# ...#.
+#
+# tl-tr 1,3
+# tl-bl 3,-1
+# bl-br 1,3
+#
+# ..#..
+# .....
+# #...#
+# .....
+# ..#..
+#
+# tl-tr 2,2
+# tl-bl 2,-2
+# bl-br 2,2
+#
+# ....#..
+# .......
+# #......
+# .......
+# ......#
+# .......
+# ..#....
+#
+# tl-tr 4,2
+# tl-bl 2,-4
+# bl-br 4,2

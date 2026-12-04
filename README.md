@@ -8,7 +8,7 @@ Parts solved in more than one language don't earn additional stars.
 
 |      year |         stars |   Ruby | TypeScript | other                                 |
 | --------: | ------------: | -----: | ---------: | ------------------------------------- |
-|      2026 |        4 / 24 |      4 |            |                                       |
+|      2026 |        6 / 24 |      6 |            |                                       |
 |      2025 |       16 / 24 |     16 |            |                                       |
 |      2024 |       40 / 50 |        |         40 | C# (8), Go (4), Rust (4)              |
 |      2023 |       10 / 50 |        |         10 |                                       |
@@ -20,7 +20,7 @@ Parts solved in more than one language don't earn additional stars.
 |      2017 |        6 / 50 |      6 |            |                                       |
 |      2016 |       10 / 50 |     10 |            |                                       |
 |      2015 |       12 / 50 |     12 |          4 | Lua (4)                               |
-| **total** | **108 / 548** | **58** |     **54** | **C# (8), Go (4), Lua (4), Rust (4)** |
+| **total** | **110 / 548** | **60** |     **54** | **C# (8), Go (4), Lua (4), Rust (4)** |
 
 ## Setup
 
